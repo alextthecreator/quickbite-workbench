@@ -1486,7 +1486,7 @@
         "Start with responsibilities traced to requirements, then group them. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain dependency direction and compare an alternative decomposition. Choose a structure because of qualities and change boundaries, not fashionable technologies.",
         "A package view shows logical elements and dependencies. A deployment view maps runtime software to execution nodes and shows communication links. Compare the basic and scalable CASE starters; more infrastructure is not automatically better. Consider requirements, risk, cost and operational assumptions.",
         "peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. If completing optional Task 5, save base plus two deliberately chosen demand/reserve scenarios to M06. This arithmetic does not predict latency or real production capacity.",
-        "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title and status, context, alternatives, decision, rationale, consequences and a feasibility conclusion revisiting M01.08. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
+        "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title, context, decision, alternatives, rationale, consequences and a feasibility conclusion revisiting M01.08. Choose either a logical architecture decision from Task 2 or a deployment decision from Task 4. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
       ],
       "steps": [
         "Describe a simple logical architecture.",
@@ -1675,13 +1675,13 @@
         },
         {
           "task": 6,
-          "instruction": "Record one architecture decision and revisit feasibility.",
+          "instruction": "Write one ADR for either a logical architecture decision from Task 2 or a deployment decision from Task 4, and revisit feasibility.",
           "save_to": "Write the ADR in the answer box on this task card, then click Save answer. It is included in M06 Report → ADR01 and your project ZIP. Earlier answers remain unchanged.",
           "minimum_requirements": [
-            "Title and status: Name one architecture decision from Task 2 or 4, for example 'Use the basic deployment shown in Task 4'. Mark the ADR Proposed or Accepted.",
+            "Title: Name the one decision you are documenting and identify its source: Task 2 (logical architecture) or Task 4 (deployment).",
             "Context: Explain the problem and relevant business objectives, requirements and constraints. Reference IDs from your earlier work where applicable.",
-            "Decision: Record the decision you made in Task 2 or 4. For a deployment decision, state which of the two diagrams you chose in Task 4.",
-            "Alternatives: Identify the other choice you considered when making this decision. For a deployment decision, refer to the other diagram already compared in Task 4. You can reference your existing comparison.",
+            "Decision: If you choose Task 2, state how you decided to group responsibilities into logical components. If you choose Task 4, state which of the two deployment diagrams you chose. Document only the selected decision.",
+            "Alternatives: For a Task 2 decision, identify the other grouping of responsibilities you considered. For a Task 4 decision, identify the other deployment diagram. Refer to your earlier comparison.",
             "Rationale: Explain the reasons for your decision and how it supports the relevant objectives and requirements. Use your earlier justification from Task 2 or 4.",
             "Consequences: Record at least one benefit and one drawback or remaining risk of this decision.",
             "Feasibility: Revisit your M01.08 assessment. State whether the decision changes your assumptions, risks or feasibility conclusion, and explain why. Conclude GO, CONDITIONAL GO or NO-GO. A qualitative assessment is sufficient; optional Task 5 results may support it."
@@ -1694,7 +1694,7 @@
           ],
           "report_section": "ADR01",
           "evidence": [],
-          "inputs": "Use your saved earlier objectives, requirements, constraints and M01.08 feasibility assessment, together with your M06 Task 2 or 4 decision. Summarise only the earlier information relevant to this decision and reference its source. Write one concise ADR using the headings listed below.",
+          "inputs": "Choose exactly one decision: either a logical architecture decision from Task 2 or a deployment decision from Task 4. Use the same choice throughout this ADR. Refer to your saved earlier objectives, requirements, constraints and M01.08 feasibility assessment where relevant. Write one concise ADR in the answer box using the headings listed below.",
           "optional": false
         },
         {
@@ -1733,7 +1733,7 @@
         },
         {
           "title": "ADR and quality review",
-          "body": "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title and status, context, alternatives, decision, rationale, consequences and a feasibility conclusion revisiting M01.08. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
+          "body": "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title, context, decision, alternatives, rationale, consequences and a feasibility conclusion revisiting M01.08. Choose either a logical architecture decision from Task 2 or a deployment decision from Task 4. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
         }
       ],
       "required_task_numbers": [

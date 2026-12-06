@@ -27,7 +27,7 @@ test('existing ADR answers and other student work survive the single-box view, s
 test('Task 6 lists the ADR requirements without form or import instructions and keeps its prerequisites and report section',()=>{
  const m=course.modules.find(m=>m.code==='M06'),t=m.task_specs.find(t=>t.task===6);
  assert.deepEqual(t.prerequisites,['M01.08','M06.04']);assert.equal(t.report_section,'ADR01');assert.equal(t.optional,false);assert.deepEqual(t.evidence,[]);
- for(const heading of ['Title and status:','Context:','Alternatives:','Decision:','Rationale:','Consequences:','Feasibility:'])assert.ok(t.minimum_requirements.some(s=>s.startsWith(heading)),heading);
- assert.doesNotMatch(JSON.stringify(t),/Import previous work|Revised or N\/A|review form|ADR fields/);
+ for(const heading of ['Title:','Context:','Alternatives:','Decision:','Rationale:','Consequences:','Feasibility:'])assert.ok(t.minimum_requirements.some(s=>s.startsWith(heading)),heading);
+ assert.doesNotMatch(JSON.stringify(t),/Import previous work|Revised or N\/A|review form|ADR fields|Proposed|Accepted/);
  assert.deepEqual(m.theory,m.theory_cards.map(c=>c.body));
 });
