@@ -1483,10 +1483,10 @@
         12
       ],
       "theory": [
-        "Start with responsibilities traced to requirements, then group them. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain dependency direction and compare an alternative decomposition. Choose a structure because of qualities and change boundaries, not fashionable technologies.",
-        "Use the package starter for a simplified component/package view of responsibilities and dependencies. An arrow means the source depends on the target; explain or remove cycles. A deployment view maps deployable/runtime elements to physical or virtual execution nodes and shows external services. State operational assumptions. Design the hypothetical QuickBite system; do not document the teaching website’s Vercel hosting as your business architecture or actually deploy production.",
-        "peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. Save base plus two deliberately chosen demand/reserve scenarios to M06. This arithmetic does not predict latency or real production capacity.",
-        "ADR01 records Context, Decision, Alternatives considered and Consequences, including a negative consequence. Review earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk specify a proposed monitoring signal and response or release condition. A short table is enough; a full production monitoring implementation is not required."
+        "Reuse earlier requirements, activity diagrams and DFDs to identify responsibilities, then decide how to group them into software components. Earlier analysis describes behaviour and information flow; logical architecture decides how to organise the software. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain interactions and dependency direction, and compare an alternative grouping. Choose a structure because of qualities and change boundaries.",
+        "Optional Task 3 visualises the Task 2 components as packages in a simplified package diagram using Models / CASE → Package or an external diagramming tool. An arrow means the source depends on the target; explain or remove cycles. Task 4 uses Models / CASE → Deployment to map application parts to physical or virtual execution nodes and show relevant external services and communication links. Label each communication link with its intended protocol (e.g. HTTPS) and state operational assumptions. Several logical components may run together on one execution node.",
+        "The capacity simulator is an optional extension in Task 5. peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. If completing Task 5, save a base run plus two deliberately chosen demand/failure scenarios to M06. This arithmetic does not predict latency or real production capacity. Simulation evidence is optional for Task 6; a qualitative feasibility assessment is sufficient.",
+        "Required Task 6 records one decision from Task 2 or Task 4 as ADR01: Context, Decision, Alternative and Consequences, including benefits and drawbacks. Revisit the M01.08 feasibility assessment, assumptions and risks; optional Task 5 simulation results may support this assessment. Optional Task 7 extends the review to at least four earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk, propose a monitoring signal and response or release condition. A short table is enough."
       ],
       "steps": [
         "Describe a simple logical architecture.",
@@ -1582,11 +1582,14 @@
         },
         {
           "task": 2,
-          "instruction": "Describe a simple logical architecture.",
+          "instruction": "Design a simple logical architecture for the QuickBite system.",
           "save_to": "Write on this task card and click Save answer. It is copied into the module report and included in your project ZIP.",
           "minimum_requirements": [
-            "Identify 3–5 responsibilities and how they interact.",
-            "Explain one alternative and why you chose your structure; a saved diagram is optional here."
+            "Identify 3–5 main system components. If you have completed Task 1, use its results to identify and group responsibilities into components.",
+            "Describe the responsibility of each component.",
+            "Explain how the components interact with each other.",
+            "Describe one alternative way of organising the components and explain why you chose your current structure.",
+            "A diagram is optional. A clear written description is sufficient."
           ],
           "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
           "deliverable": "Describe a simple logical architecture",
@@ -1601,38 +1604,34 @@
         },
         {
           "task": 3,
-          "instruction": "Create a package/component-style view using the simplified notation or an external CASE tool.",
-          "save_to": "Write on this task card and click Save answer. It is copied into the module report and included in your project ZIP. Models / CASE → Save name: M06_architecture → Save JSON + SVG. Rationale in M06 Report → Architecture & Alternatives. In the ZIP: workspace/models/M06_architecture.json and .svg.",
+          "instruction": "Use the architecture described in Task 2 to create a simplified package diagram. Use Models / CASE → Package or an external diagramming tool.",
+          "save_to": "Write your rationale on this task card and click Save answer. It is copied into M06 Report → Architecture & Alternatives and included in your project ZIP. In Models / CASE → Package, use Save name: M06_architecture and save the editable diagram and SVG to your project (Save to project in draw.io; Save JSON + SVG in the local editor). For an external diagramming tool, paste an accessible diagram link into your saved answer or submit an exported diagram alongside your project ZIP, identifying its filename in the answer. External diagrams do not require a Workbench JSON file.",
           "minimum_requirements": [
-            "Show major logical elements and dependencies.",
-            "Keep dependency direction understandable.",
-            "Avoid cycles unless explicitly justified.",
-            "Use names consistent with the written architecture."
+            "Represent the main logical components as packages.",
+            "Show dependencies between them using directional arrows.",
+            "Avoid circular dependencies unless explicitly justified.",
+            "Use names consistent with your architecture in Task 2."
           ],
-          "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
-          "deliverable": "Create a package/component-style view using the simplified notation or an external CASE tool",
+          "complete_when": "Your saved answer identifies the diagram saved in Models / CASE, provides an accessible external diagram link, or names the exported diagram submitted alongside your project ZIP. Check the diagram against the checklist above; the website does not grade correctness.",
+          "deliverable": "Visualise your logical architecture with a simplified package diagram",
           "prerequisites": [
             "M06.02"
           ],
           "report_section": "Architecture & Alternatives",
-          "evidence": [
-            {
-              "prefix": "workspace/models/M06_architecture",
-              "count": 1,
-              "label": "logical architecture",
-              "extension": ".json"
-            }
-          ],
+          "evidence": [],
           "inputs": "Read Project Brief and this module’s Concepts. Use your own saved earlier decisions; draft or import them if missing. Recommended earlier work: M06.02.",
           "optional": true
         },
         {
           "task": 4,
-          "instruction": "Create one deployment diagram.",
-          "save_to": "Write on this task card and click Save answer. It is copied into the module report and included in your project ZIP. Models / CASE → Save name → M06_deployment; M06 Report → Deployment. Use the website controls.",
+          "instruction": "Based on the logical architecture described in Task 2, design how the QuickBite system could run in a hypothetical production environment. Create a deployment diagram using Models / CASE → Deployment.",
+          "save_to": "Write your quality-requirement explanation on this task card and click Save answer. It is copied into M06 Report → Deployment and included in your project ZIP. Use Models / CASE → Deployment → Save name: M06_deployment and save the editable diagram and SVG to your project (Save to project in draw.io; Save JSON + SVG in the local editor).",
           "minimum_requirements": [
-            "Show execution nodes, deployed parts and relevant external services.",
-            "Briefly connect the deployment to one quality requirement."
+            "Identify the execution nodes, such as client devices, application servers and database servers.",
+            "Show which application parts run on each node.",
+            "Include relevant external services and communication links.",
+            "Label each communication link with its intended communication protocol (e.g. HTTPS).",
+            "Explain how your deployment structure supports at least one quality requirement from your earlier work."
           ],
           "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
           "deliverable": "Create one deployment diagram",
@@ -1685,11 +1684,15 @@
         },
         {
           "task": 6,
-          "instruction": "Record one architecture decision and revisit feasibility.",
+          "instruction": "Select one architectural or deployment decision from Task 2 or Task 4 and document it as an Architecture Decision Record (ADR). Revisit feasibility.",
           "save_to": "Write on this task card and click Save answer. It is copied into the module report and included in your project ZIP.",
           "minimum_requirements": [
-            "Write context, decision, one alternative and one consequence.",
-            "Revisit the M01 feasibility conclusion: what changed after designing the architecture?"
+            "Context: What problem or requirement influenced the decision?",
+            "Decision: What did you choose?",
+            "Alternative: What other option did you consider?",
+            "Consequences: What are the benefits and drawbacks of your decision?",
+            "Feasibility: Revisit your initial feasibility assessment from M01.08. Explain whether your architecture changes your initial assessment, assumptions or identified risks.",
+            "If you completed Task 5, you may use your simulation results to support your assessment. Otherwise, a qualitative assessment is sufficient."
           ],
           "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
           "deliverable": "Record one architecture decision and revisit feasibility",
@@ -1726,19 +1729,19 @@
       "theory_cards": [
         {
           "title": "Responsibilities and architecture",
-          "body": "Start with responsibilities traced to requirements, then group them. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain dependency direction and compare an alternative decomposition. Choose a structure because of qualities and change boundaries, not fashionable technologies."
+          "body": "Reuse earlier requirements, activity diagrams and DFDs to identify responsibilities, then decide how to group them into software components. Earlier analysis describes behaviour and information flow; logical architecture decides how to organise the software. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain interactions and dependency direction, and compare an alternative grouping. Choose a structure because of qualities and change boundaries."
         },
         {
           "title": "Logical and deployment views",
-          "body": "Use the package starter for a simplified component/package view of responsibilities and dependencies. An arrow means the source depends on the target; explain or remove cycles. A deployment view maps deployable/runtime elements to physical or virtual execution nodes and shows external services. State operational assumptions. Design the hypothetical QuickBite system; do not document the teaching website’s Vercel hosting as your business architecture or actually deploy production."
+          "body": "Optional Task 3 visualises the Task 2 components as packages in a simplified package diagram using Models / CASE → Package or an external diagramming tool. An arrow means the source depends on the target; explain or remove cycles. Task 4 uses Models / CASE → Deployment to map application parts to physical or virtual execution nodes and show relevant external services and communication links. Label each communication link with its intended protocol (e.g. HTTPS) and state operational assumptions. Several logical components may run together on one execution node."
         },
         {
           "title": "Capacity simulator",
-          "body": "peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. Save base plus two deliberately chosen demand/reserve scenarios to M06. This arithmetic does not predict latency or real production capacity."
+          "body": "The capacity simulator is an optional extension in Task 5. peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. If completing Task 5, save a base run plus two deliberately chosen demand/failure scenarios to M06. This arithmetic does not predict latency or real production capacity. Simulation evidence is optional for Task 6; a qualitative feasibility assessment is sufficient."
         },
         {
           "title": "ADR and quality review",
-          "body": "ADR01 records Context, Decision, Alternatives considered and Consequences, including a negative consequence. Review earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk specify a proposed monitoring signal and response or release condition. A short table is enough; a full production monitoring implementation is not required."
+          "body": "Required Task 6 records one decision from Task 2 or Task 4 as ADR01: Context, Decision, Alternative and Consequences, including benefits and drawbacks. Revisit the M01.08 feasibility assessment, assumptions and risks; optional Task 5 simulation results may support this assessment. Optional Task 7 extends the review to at least four earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk, propose a monitoring signal and response or release condition. A short table is enough."
         }
       ],
       "required_task_numbers": [
