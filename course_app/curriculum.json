@@ -1678,11 +1678,11 @@
           "instruction": "Record one architecture decision and revisit feasibility.",
           "save_to": "Write the ADR in the answer box on this task card, then click Save answer. It is included in M06 Report → ADR01 and your project ZIP. Earlier answers remain unchanged.",
           "minimum_requirements": [
-            "Title and status: Name one architecture decision from Task 2 or 4, for example 'Use a single application server for the initial QuickBite deployment'. Mark the ADR Proposed or Accepted.",
+            "Title and status: Name one architecture decision from Task 2 or 4, for example 'Use the basic deployment shown in Task 4'. Mark the ADR Proposed or Accepted.",
             "Context: Explain the problem and relevant business objectives, requirements and constraints. Reference IDs from your earlier work where applicable.",
-            "Alternatives: Describe at least one alternative to your chosen solution.",
-            "Decision: State clearly which solution you choose.",
-            "Rationale: Explain why you choose it and how it supports the relevant objectives and requirements.",
+            "Decision: Record the decision you made in Task 2 or 4. For a deployment decision, state which of the two diagrams you chose in Task 4.",
+            "Alternatives: Identify the other choice you considered when making this decision. For a deployment decision, refer to the other diagram already compared in Task 4. You can reference your existing comparison.",
+            "Rationale: Explain the reasons for your decision and how it supports the relevant objectives and requirements. Use your earlier justification from Task 2 or 4.",
             "Consequences: Record at least one benefit and one drawback or remaining risk of this decision.",
             "Feasibility: Revisit your M01.08 assessment. State whether the decision changes your assumptions, risks or feasibility conclusion, and explain why. Conclude GO, CONDITIONAL GO or NO-GO. A qualitative assessment is sufficient; optional Task 5 results may support it."
           ],
