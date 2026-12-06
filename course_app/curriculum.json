@@ -1486,7 +1486,7 @@
         "Start with responsibilities traced to requirements, then group them. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain dependency direction and compare an alternative decomposition. Choose a structure because of qualities and change boundaries, not fashionable technologies.",
         "A package view shows logical elements and dependencies. A deployment view maps runtime software to execution nodes and shows communication links. Compare the basic and scalable CASE starters; more infrastructure is not automatically better. Consider requirements, risk, cost and operational assumptions.",
         "peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. If completing optional Task 5, save base plus two deliberately chosen demand/reserve scenarios to M06. This arithmetic does not predict latency or real production capacity.",
-        "ADR01 records Context, Decision, Alternatives considered and Consequences, including a negative consequence. For optional Task 7, review earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk specify a proposed monitoring signal and response or release condition. A short table is enough; a full production monitoring implementation is not required."
+        "ADR01 records context, decision, alternatives, rationale and consequences. Reuse earlier work, review relevant excerpts and revisit the four feasibility dimensions and conclusion. Record revisions and reasons without silently overwriting the baseline. Optional Task 7 extends the quality review."
       ],
       "steps": [
         "Describe a simple logical architecture.",
@@ -1676,11 +1676,11 @@
         {
           "task": 6,
           "instruction": "Record one architecture decision and revisit feasibility.",
-          "save_to": "Write on this task card and click Save answer. It is copied into the module report and included in your project ZIP.",
+          "save_to": "Complete the ADR and review form, then click Save answer. It is included in M06 Report → ADR01 and your project ZIP. Earlier answers remain unchanged.",
           "minimum_requirements": [
-            "Select one logical or deployment architecture decision from Task 2 or Task 4.",
-            "Record context, decision, at least one alternative, benefits and drawbacks.",
-            "Revisit M01.08 feasibility: explain changes to assumptions or risks. Capacity simulation evidence is optional."
+            "Import previous work and select one architecture decision from Task 2 or 4.",
+            "Review 1–2 relevant excerpts per applicable category; mark Unchanged or Revised and justify revisions. Review all four feasibility dimensions and the GO / CONDITIONAL GO / NO-GO conclusion.",
+            "Complete the ADR fields, linking relevant earlier requirements and recording at least one benefit and drawback. Save answer."
           ],
           "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
           "deliverable": "Record one architecture decision and revisit feasibility",
@@ -1690,7 +1690,7 @@
           ],
           "report_section": "ADR01",
           "evidence": [],
-          "inputs": "Read Project Brief and this module’s Concepts. Use your own saved earlier decisions; draft or import them if missing. Recommended earlier work: M01.08, M06.04.",
+          "inputs": "Use saved M01–M05 work and your M06 Task 2 or 4 decision. Import previous work in the editor; do not repeat earlier analysis. Missing sources can be referenced manually. No optional task is required.",
           "optional": false
         },
         {
@@ -1729,7 +1729,7 @@
         },
         {
           "title": "ADR and quality review",
-          "body": "ADR01 records Context, Decision, Alternatives considered and Consequences, including a negative consequence. For optional Task 7, review earlier NFR IDs: supporting architecture, remaining gap and uncertainty. For an unresolved operational risk specify a proposed monitoring signal and response or release condition. A short table is enough; a full production monitoring implementation is not required."
+          "body": "ADR01 records context, decision, alternatives, rationale and consequences. Reuse earlier work, review relevant excerpts and revisit the four feasibility dimensions and conclusion. Record revisions and reasons without silently overwriting the baseline. Optional Task 7 extends the quality review."
         }
       ],
       "required_task_numbers": [
