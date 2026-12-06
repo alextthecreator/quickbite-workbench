@@ -388,6 +388,152 @@
           "label": "protocol"
         }
       ]
+    },
+    "deployment_basic": {
+      "kind": "deployment",
+      "nodes": [
+        {
+          "id": "client",
+          "type": "deployment",
+          "label": "Customer device\nWeb browser",
+          "x": 40,
+          "y": 70
+        },
+        {
+          "id": "app",
+          "type": "deployment",
+          "label": "Application server\nQuickBite application",
+          "x": 370,
+          "y": 70
+        },
+        {
+          "id": "db",
+          "type": "deployment",
+          "label": "Database server\nPrimary database",
+          "x": 720,
+          "y": 70
+        },
+        {
+          "id": "pay",
+          "type": "deployment",
+          "label": "External payment provider",
+          "x": 370,
+          "y": 290
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "HTTPS"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "Database protocol over TLS"
+        },
+        {
+          "from": "app",
+          "to": "pay",
+          "label": "HTTPS"
+        }
+      ]
+    },
+    "deployment_scalable": {
+      "kind": "deployment",
+      "nodes": [
+        {
+          "id": "client",
+          "type": "deployment",
+          "label": "Customer device\nWeb browser",
+          "x": 30,
+          "y": 30
+        },
+        {
+          "id": "lb",
+          "type": "deployment",
+          "label": "Load balancer",
+          "x": 350,
+          "y": 30
+        },
+        {
+          "id": "a1",
+          "type": "deployment",
+          "label": "Application server A\nQuickBite application",
+          "x": 70,
+          "y": 240
+        },
+        {
+          "id": "a2",
+          "type": "deployment",
+          "label": "Application server B\nQuickBite application",
+          "x": 430,
+          "y": 240
+        },
+        {
+          "id": "db",
+          "type": "deployment",
+          "label": "Primary database",
+          "x": 810,
+          "y": 240
+        },
+        {
+          "id": "replica",
+          "type": "deployment",
+          "label": "Database replica\nReplication target",
+          "x": 810,
+          "y": 460
+        },
+        {
+          "id": "pay",
+          "type": "deployment",
+          "label": "External payment provider",
+          "x": 430,
+          "y": 460
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "HTTPS"
+        },
+        {
+          "from": "lb",
+          "to": "a1",
+          "label": "HTTPS"
+        },
+        {
+          "from": "lb",
+          "to": "a2",
+          "label": "HTTPS"
+        },
+        {
+          "from": "a1",
+          "to": "db",
+          "label": "Database protocol over TLS"
+        },
+        {
+          "from": "a2",
+          "to": "db",
+          "label": "Database protocol over TLS"
+        },
+        {
+          "from": "db",
+          "to": "replica",
+          "label": "Database replication over TLS"
+        },
+        {
+          "from": "a1",
+          "to": "pay",
+          "label": "HTTPS"
+        },
+        {
+          "from": "a2",
+          "to": "pay",
+          "label": "HTTPS"
+        }
+      ]
     }
   }
 }

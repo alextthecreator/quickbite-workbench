@@ -51,7 +51,7 @@ function startDrawio(name,xml){
 }
 function drawioLoad(xml){drawioPost({action:'load',xml,title:drawioSession.name,autosave:1,saveAndExit:1,libs:'general;uml;dfd',fit:1});}
 function suggestDrawioName(){
- const prefixes={usecase:'M03_usecase',activity:'M03_activity',dfd:'M04_dfd',deployment:'M06_deployment',class:'M07_class',package:'M07_packages',sequence:'M08_sequence01',state:'M08_state'};
+ const prefixes={usecase:'M03_usecase',activity:'M03_activity',dfd:'M04_dfd',deployment:'M06_deployment',deployment_basic:'M06_deployment_basic',deployment_scalable:'M06_deployment_scalable',class:'M07_class',package:'M07_packages',sequence:'M08_sequence01',state:'M08_state'};
  const prefix=prefixes[$('modelKind').value];if(!prefix)return;
  let name=prefix,index=2;
  while(browserStore.get('workspace/models/'+name+'.drawio')||browserStore.get('workspace/models/'+name+'.json')||drawioSession?.name===name)name=prefix+'_'+index++;

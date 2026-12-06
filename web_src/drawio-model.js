@@ -33,7 +33,7 @@
  function validName(name,course){
   if(typeof name!=='string'||!/^[A-Za-z0-9_-]{1,60}$/.test(name))throw Error('Choose a save name using letters, numbers, _ or -.');
   const canonical=name.slice(0,3).toUpperCase()+name.slice(3),module=course.modules.find(item=>item.code===canonical.slice(0,3));
-  if(!module||!module.task_specs.some(task=>(task.evidence||[]).some(e=>('workspace/models/'+canonical).toLowerCase().startsWith(e.prefix.toLowerCase()))))throw Error('Use the model save name from the task card, for example M03_usecase or M04_context.');
+  if(!module||(!/^M06_deployment(?:_[A-Za-z0-9_-]+)?$/.test(canonical)&&!module.task_specs.some(task=>(task.evidence||[]).some(e=>('workspace/models/'+canonical).toLowerCase().startsWith(e.prefix.toLowerCase())))))throw Error('Use the model save name from the task card, for example M03_usecase or M04_context.');
   return canonical;
  }
  function acceptMessage(event,source){
