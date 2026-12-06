@@ -22,12 +22,3 @@
 .task-spec textarea{display:block;width:100%;min-height:140px;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}#context textarea{display:block;width:100%;min-height:72px;margin:7px 0 14px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}#context select{margin:8px 0}#context article{margin-bottom:18px}textarea:disabled{background:#edf0f5;color:#667085}.task-spec .notice button{margin:4px}
 
 .optional-exercises{margin-top:24px;padding:16px;border:1px solid #cbd5e1;border-radius:12px}.optional-exercises summary{cursor:pointer;font-weight:700}
-
-/* ADR: one field and its review, with changes directly underneath. */
-.adr-section{margin:18px 0;padding:16px;border:1px solid var(--border,#d8dee9);border-radius:8px;min-width:0}
-.adr-section legend{font-weight:700;padding:0 6px}
-.adr-field-row{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:start}
-.adr-field-row textarea{min-height:110px;resize:vertical}
-.adr-section:first-of-type .adr-field-row{grid-template-columns:1fr}
-.adr-preserved{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
-@media(max-width:640px){.adr-field-row{grid-template-columns:1fr}}

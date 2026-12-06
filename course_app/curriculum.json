@@ -1486,7 +1486,7 @@
         "Start with responsibilities traced to requirements, then group them. A layered option separates interface, application/use-case coordination, domain rules and infrastructure integrations/storage. Explain dependency direction and compare an alternative decomposition. Choose a structure because of qualities and change boundaries, not fashionable technologies.",
         "A package view shows logical elements and dependencies. A deployment view maps runtime software to execution nodes and shows communication links. Compare the basic and scalable CASE starters; more infrastructure is not automatically better. Consider requirements, risk, cost and operational assumptions.",
         "peak_rps is assumed peak requests/second; rps_per_node is assumed node throughput; target_utilization is a fraction (e.g. 0.6); reserve_nodes is spare count. working_nodes = ceil(peak_rps/(rps_per_node×target_utilization)); total = working+reserve. Monthly cost = total×node_monthly_cost+database_monthly_cost, in synthetic PLN. Normal utilization divides peak demand by total throughput; the one-node-failure estimate uses total−1. If completing optional Task 5, save base plus two deliberately chosen demand/reserve scenarios to M06. This arithmetic does not predict latency or real production capacity.",
-        "ADR01 records context, decision, alternatives, rationale and consequences. Import relevant earlier work into the ADR fields and revisit the feasibility conclusion. Mark each field Unchanged, Revised or N/A; explain changes below a Revised field. Optional Task 7 extends the quality review."
+        "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title and status, context, alternatives, decision, rationale, consequences and a feasibility conclusion revisiting M01.08. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
       ],
       "steps": [
         "Describe a simple logical architecture.",
@@ -1676,11 +1676,15 @@
         {
           "task": 6,
           "instruction": "Record one architecture decision and revisit feasibility.",
-          "save_to": "Complete the ADR fields, then click Save answer. It is included in M06 Report → ADR01 and your project ZIP. Earlier answers remain unchanged.",
+          "save_to": "Write the ADR in the answer box on this task card, then click Save answer. It is included in M06 Report → ADR01 and your project ZIP. Earlier answers remain unchanged.",
           "minimum_requirements": [
-            "Import previous work and select one architecture decision from Task 2 or 4.",
-            "Review the text in each ADR field and mark Unchanged, Revised or N/A. If Revised, explain what changes and why in the box below. Revisit the M01.08 feasibility conclusion: GO / CONDITIONAL GO / NO-GO.",
-            "Complete the ADR fields, linking relevant earlier requirements and recording at least one benefit and drawback. Save answer."
+            "Title and status: Name one architecture decision from Task 2 or 4, for example 'Use a single application server for the initial QuickBite deployment'. Mark the ADR Proposed or Accepted.",
+            "Context: Explain the problem and relevant business objectives, requirements and constraints. Reference IDs from your earlier work where applicable.",
+            "Alternatives: Describe at least one alternative to your chosen solution.",
+            "Decision: State clearly which solution you choose.",
+            "Rationale: Explain why you choose it and how it supports the relevant objectives and requirements.",
+            "Consequences: Record at least one benefit and one drawback or remaining risk of this decision.",
+            "Feasibility: Revisit your M01.08 assessment. State whether the decision changes your assumptions, risks or feasibility conclusion, and explain why. Conclude GO, CONDITIONAL GO or NO-GO. A qualitative assessment is sufficient; optional Task 5 results may support it."
           ],
           "complete_when": "Your saved work meets the checklist above. Check it yourself; the website does not grade correctness.",
           "deliverable": "Record one architecture decision and revisit feasibility",
@@ -1690,7 +1694,7 @@
           ],
           "report_section": "ADR01",
           "evidence": [],
-          "inputs": "Use saved M01–M05 work and your M06 Task 2 or 4 decision. Import previous work in the editor; do not repeat earlier analysis. Missing sources can be referenced manually. No optional task is required.",
+          "inputs": "Use your saved earlier objectives, requirements, constraints and M01.08 feasibility assessment, together with your M06 Task 2 or 4 decision. Summarise only the earlier information relevant to this decision and reference its source. Write one concise ADR using the headings listed below.",
           "optional": false
         },
         {
@@ -1729,7 +1733,7 @@
         },
         {
           "title": "ADR and quality review",
-          "body": "ADR01 records context, decision, alternatives, rationale and consequences. Import relevant earlier work into the ADR fields and revisit the feasibility conclusion. Mark each field Unchanged, Revised or N/A; explain changes below a Revised field. Optional Task 7 extends the quality review."
+          "body": "ADR01 records context, decision, alternatives, rationale and consequences. Write one concise ADR in the task answer box: title and status, context, alternatives, decision, rationale, consequences and a feasibility conclusion revisiting M01.08. Reference relevant earlier work and explain any changes to assumptions or risks. Optional Task 7 extends the quality review."
         }
       ],
       "required_task_numbers": [
