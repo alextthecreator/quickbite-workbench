@@ -33,3 +33,73 @@ test('ADR listener ignores ordinary table input',()=>{
  const {listeners}=setup();
  assert.doesNotThrow(()=>listeners[0]({target:{closest:()=>({})}}));
 });
+
+const L=require('../web_src/learning-state.js'),S=require('../web_src/project-store.js'),R=require('../web_src/report-sync.js'),A=require('../web_src/project-archive.js');
+const course=require('../course_app/curriculum.json'),E=require('../web_src/project-export.js');
+function importEditor(saved=''){
+ const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};
+ const store=new S.ProjectStore(storage,{},'4.7.3',course),drafts=new Map(),fields={},controls=[];
+ const {ctx}=setup();
+ Object.assign(ctx,{QuickBiteLearning:L,COURSE:course,browserStore:store,taskDrafts:drafts,$:id=>fields[id]});
+ let state=ctx.adrParse(saved)||ctx.adrEmpty(saved);
+ const mount=()=>{
+  fields.answer_M06_06={value:ctx.adrHasContent(state)?ctx.adrSerialize(state):'',dataset:{adrState:encodeURIComponent(ctx.adrSerialize(state))}};
+  fields.task_editor_M06_06={querySelector:()=>({querySelectorAll:()=>controls}),set outerHTML(html){
+   const encoded=html.match(/data-adr-state="([^"]*)"/)[1];state=ctx.adrParse(decodeURIComponent(encoded));mount();
+  }};
+ };
+ fields.adrImportStatus={textContent:''};mount();
+ return {ctx,store,drafts,fields,controls,state:()=>ctx.adrCollect()};
+}
+test('Import previous work retains required M06 architecture and feasibility sources as a recoverable draft without optional tasks',()=>{
+ const h=importEditor();
+ for(const [id,text] of [['M01.08','Conditional GO: resource and schedule risk'],['M06.02','Ordering and Payment components'],['M06.04','Application and database nodes over TLS']])h.store.saveTask(id,text);
+ const before=h.store.snapshot();h.ctx.adrImport();
+ const sources=h.state().groups.flatMap(g=>g.sources);
+ for(const id of ['M01.08','M06.02','M06.04'])assert.equal(sources.find(s=>s.id===id)?.text,h.store.get(R.pathFor(id)));
+ assert.ok(h.drafts.get('M06.06'),'source-only imports must survive draft capture');
+ assert.equal(h.fields.answer_M06_06.value,h.drafts.get('M06.06'));
+ assert.match(h.fields.adrImportStatus.textContent,/3 saved sources/);
+ assert.deepEqual(h.store.snapshot(),before,'import must not write or replace project files');
+ const drafts={taskAnswers:Object.fromEntries(h.drafts)};
+ assert.equal(E.prepare(before,course,drafts).project.files[R.pathFor('M06.06')],h.drafts.get('M06.06'));
+ assert.equal(E.recover({app_id:E.RECOVERY_ID,schema_version:1,saved_project:before,drafts},course).files[R.pathFor('M06.06')],h.drafts.get('M06.06'));
+ h.store.saveTask('M06.06',h.drafts.get('M06.06'));
+ assert.equal(R.blocks(h.store.get('workspace/reports/M06.md'),'M06').get('M06.06').text,h.drafts.get('M06.06'));
+ const copyValues=new Map(),restored=new S.ProjectStore({getItem:k=>copyValues.get(k)??null,setItem:(k,v)=>copyValues.set(k,v)},{},'4.7.3',course);
+ restored.import(A.parseProjectFile(A.projectZip(h.store.snapshot()),'student.zip'));
+ assert.deepEqual(restored.snapshot().files,h.store.snapshot().files);
+ assert.equal(h.ctx.adrParse(restored.get(R.pathFor('M06.06'))).groups.flatMap(g=>g.sources).find(s=>s.id==='M06.04').text,'Application and database nodes over TLS');
+});
+test('reimport preserves ADR fields, excerpts, revisions, legacy text and missing-source snapshots',()=>{
+ const seed=importEditor().ctx,d=seed.adrEmpty('Original free-text ADR');d.fields[0]='Existing decision';d.status='Accepted';
+ const row=d.groups[0].rows[0];Object.assign(row,{source:'M01.05',excerpt:'Original excerpt',status:'Revised',revision:'Revised objective',reason:'Budget'});
+ d.groups[0].sources=[{id:'M01.05',text:'Snapshot from earlier imported project'}];
+ const h=importEditor(seed.adrSerialize(d));h.store.saveTask('M01.08','Updated feasibility');
+ h.controls.push({dataset:{adrPath:'fields.1'},value:'Unsaved context in visible form'});
+ h.ctx.adrImport();const first=h.state();h.ctx.adrImport();
+ assert.deepEqual(h.state(),first);assert.equal(first.fields[0],d.fields[0]);assert.equal(first.fields[1],'Unsaved context in visible form');assert.equal(first.status,d.status);assert.equal(first.legacy,d.legacy);
+ assert.equal(JSON.stringify(first.groups[0].rows),JSON.stringify(d.groups[0].rows));assert.equal(first.groups[0].sources[0].text,d.groups[0].sources[0].text);
+});
+test('empty import reports missing sources without fabricating an ADR answer',()=>{
+ const h=importEditor();h.ctx.adrImport();assert.equal(h.fields.answer_M06_06.value,'');assert.equal(h.drafts.size,0);
+ assert.match(h.fields.adrImportStatus.textContent,/No saved source/);
+});
+
+test('pre-fix ADR form state and legacy report sections retain their original meaning',()=>{
+ const h=importEditor(),old=h.ctx.adrEmpty('Original Markdown');
+ old.groups.pop(); // The original six groups, before architecture sources were added.
+ old.groups[5].rows[3].excerpt='Schedule feasibility';
+ const parsed=h.ctx.adrParse(h.ctx.adrSerialize(old));
+ assert.equal(parsed.groups[5].rows[3].excerpt,'Schedule feasibility');
+ assert.equal(parsed.groups[6].name,'Architecture and deployment');
+ assert.equal(parsed.legacy,'Original Markdown');
+ h.store.save('workspace/reports/M01.md','## Feasibility & Risk\nLegacy feasibility conclusion');
+ h.store.save('workspace/reports/M06.md','## Deployment\nLegacy deployment explanation\n## ADR01\nOriginal ADR section');
+ const before=h.store.snapshot();h.ctx.adrImport();
+ const sources=h.state().groups.flatMap(g=>g.sources);
+ assert.equal(sources.find(s=>s.id==='M01.08').text,'Legacy feasibility conclusion');
+ assert.equal(sources.find(s=>s.id==='M06.04').text,'Legacy deployment explanation');
+ assert.deepEqual(h.store.snapshot(),before);
+ assert.match(h.ctx.adrRender(h.state()),/<details open><summary>Architecture and deployment/);
+});
