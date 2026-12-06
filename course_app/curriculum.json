@@ -1681,7 +1681,7 @@
             "Title: Name the one decision you are documenting and identify its source: Task 2 (logical architecture) or Task 4 (deployment).",
             "Context: Explain the problem and relevant business objectives, requirements and constraints. Reference IDs from your earlier work where applicable.",
             "Decision: If you choose Task 2, state how you decided to group responsibilities into logical components. If you choose Task 4, state which of the two deployment diagrams you chose. Document only the selected decision.",
-            "Alternatives: For a Task 2 decision, identify the other grouping of responsibilities you considered. For a Task 4 decision, identify the other deployment diagram. Refer to your earlier comparison.",
+            "Alternatives: Briefly name the alternative considered in Task 2 or Task 4 and reference your earlier comparison. Do not repeat the comparison here.",
             "Rationale: Explain the reasons for your decision and how it supports the relevant objectives and requirements. Use your earlier justification from Task 2 or 4.",
             "Consequences: Record at least one benefit and one drawback or remaining risk of this decision.",
             "Feasibility: Revisit your M01.08 assessment. State whether the decision changes your assumptions, risks or feasibility conclusion, and explain why. Conclude GO, CONDITIONAL GO or NO-GO. A qualitative assessment is sufficient; optional Task 5 results may support it."
