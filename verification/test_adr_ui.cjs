@@ -101,5 +101,38 @@ test('pre-fix ADR form state and legacy report sections retain their original me
  assert.equal(sources.find(s=>s.id==='M01.08').text,'Legacy feasibility conclusion');
  assert.equal(sources.find(s=>s.id==='M06.04').text,'Legacy deployment explanation');
  assert.deepEqual(h.store.snapshot(),before);
- assert.match(h.ctx.adrRender(h.state()),/<details open><summary>Architecture and deployment/);
+ assert.match(h.ctx.adrRender(h.state()),/data-adr-path="fields.3"[^>]*>M06.04\nLegacy deployment explanation/);
+ assert.doesNotMatch(h.ctx.adrRender(h.state()),/Excerpt 1|Business objectives —|Complete all four feasibility dimensions/);
+});
+
+test('ADR-only form imports directly into empty fields and preserves edits and review choices on reimport',()=>{
+ const h=importEditor();
+ h.store.saveTask('M06.02','Components and alternative grouping');h.store.saveTask('M06.04','Chosen deployment');h.store.saveTask('M01.08','Conditional GO');h.store.saveTask('M02.02','Order must be confirmed');
+ h.ctx.adrImport();const d=h.state();
+ assert.match(d.fields[1],/M02.02\nOrder must be confirmed/);
+ assert.equal(d.fields[2],'M06.02\nComponents and alternative grouping');
+ assert.equal(d.fields[3],'M06.04\nChosen deployment');assert.equal(d.fields[6],'M01.08\nConditional GO');
+ assert.equal(d.fields[0],'');assert.equal(d.fields[4],'');
+ h.controls.push({dataset:{adrPath:'fields.3'},value:'Student narrowed the decision'},{dataset:{adrPath:'reviews.3.status'},value:'Revised'},{dataset:{adrPath:'reviews.3.revision'},value:'Add failover because of availability'});
+ h.ctx.adrImport();const revised=h.state();
+ assert.equal(revised.fields[3],'Student narrowed the decision');assert.equal(revised.reviews[3].status,'Revised');assert.equal(revised.reviews[3].revision,'Add failover because of availability');
+ const text=h.ctx.adrSerialize(revised),parsed=h.ctx.adrParse(text);
+ assert.equal(parsed.reviews[3].revision,revised.reviews[3].revision);assert.match(text,/Review: Revised/);assert.match(text,/Changes and reason: Add failover/);
+ assert.match(h.ctx.adrRender(parsed),/<div data-adr-revision ><label>What changes, and why/);
+ parsed.reviews[3].status='N/A';const html=h.ctx.adrRender(parsed);
+ assert.doesNotMatch(html,/<div data-adr-revision >/);assert.equal(h.ctx.adrParse(h.ctx.adrSerialize(parsed)).reviews[3].revision,'Add failover because of availability');
+});
+test('review changes reveal only their own revision box and keep unsaved text in the backup draft',()=>{
+ const h=importEditor();
+ // Use the listener from this editor context, with real collection and sync.
+ let listener;h.ctx.document.addEventListener=(type,fn)=>{if(type==='input')listener=fn;};
+ // Read only the standalone listener; do not reinstall editor wrappers.
+ const source=fs.readFileSync(require.resolve('../web_src/adr-ui.js'),'utf8');
+ vm.runInContext(source.slice(source.indexOf("document.addEventListener('input'"),source.indexOf('\n\nlet adrTextMode')),h.ctx);
+ const panel={hidden:true},select={value:'Revised'},field={querySelector:q=>q.includes('.status')?select:panel};
+ h.controls.push({dataset:{adrPath:'reviews.1.status'},value:'Revised'},{dataset:{adrPath:'reviews.1.revision'},value:'New context'});
+ const target={dataset:{adrPath:'reviews.1.status'},closest:q=>q==='fieldset'?field:{}};
+ listener({target});assert.equal(panel.hidden,false);assert.equal(h.ctx.adrParse(h.drafts.get('M06.06')).reviews[1].revision,'New context');
+ select.value='Unchanged';h.controls[0].value='Unchanged';listener({target});assert.equal(panel.hidden,true);
+ assert.equal(h.ctx.adrParse(h.drafts.get('M06.06')).reviews[1].revision,'New context');
 });
